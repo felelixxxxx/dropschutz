@@ -1,0 +1,30 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ordnerstruktur herstellen
+        run: |
+          J=src/main/java/de/vivi/dropschutz
+          mkdir -p $J/mixin $J/gui src/main/resources/assets/vivis_dropschutz/lang
+          mv LocalPlayerMixin.java MultiPlayerGameModeMixin.java GuiGraphicsExtractorMixin.java $J/mixin/
+          mv ProtectionScreen.java $J/gui/
+          mv ProtectionConfig.java LockRenderer.java VivisDropSchutzClient.java $J/
+          mv fabric.mod.json vivis_dropschutz.mixins.json src/main/resources/
+          mv de_de.json en_us.json src/main/resources/assets/vivis_dropschutz/lang/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.5.1
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivis-drop-schutz-jar
+          path: build/libs/vivis-drop-schutz-1.0.0.jar
