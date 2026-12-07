@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.lwjgl.glfw.GLFW;
 
 public class VivisDropSchutzClient implements ClientModInitializer {
@@ -33,7 +33,7 @@ public class VivisDropSchutzClient implements ClientModInitializer {
 
         // Interaktionsschutz: Mit geschütztem Item in der Hand keine Interaktion mit Armor Stands.
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
-            if (level.isClientSide() && entity.getType() == EntityType.ARMOR_STAND
+            if (level.isClientSide() && BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath().equals("armor_stand")
                     && ProtectionConfig.isInteractProtected(player.getItemInHand(hand))) {
                 return InteractionResult.FAIL;
             }
