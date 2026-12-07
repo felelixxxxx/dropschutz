@@ -3,7 +3,7 @@
   "id": "vivis_dropschutz",
   "version": "${version}",
   "name": "Vivis Drop Schutz",
-  "description": "Schützt einzelne Item-Typen vor versehentlichem Droppen und vor Armor-Stand-Interaktionen.",
+  "description": "Schützt einzelne Item-Typen vor versehentlichem Droppen.",
   "authors": ["Vivi"],
   "license": "MIT",
   "environment": "client",

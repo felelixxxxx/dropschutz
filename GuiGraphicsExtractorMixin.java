@@ -17,8 +17,6 @@ public abstract class GuiGraphicsExtractorMixin {
             at = @At("TAIL"))
     private void vds$drawLock(Font font, ItemStack stack, int x, int y, String countOverride, CallbackInfo ci) {
         if (stack.isEmpty()) return;
-        boolean drop = ProtectionConfig.isDropProtected(stack);
-        boolean interact = ProtectionConfig.isInteractProtected(stack);
-        if (drop || interact) LockRenderer.draw((GuiGraphicsExtractor) (Object) this, x, y, drop, interact);
+        if (ProtectionConfig.isDropProtected(stack)) LockRenderer.draw((GuiGraphicsExtractor) (Object) this, x, y);
     }
 }

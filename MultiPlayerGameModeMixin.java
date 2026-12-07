@@ -5,6 +5,7 @@ import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -29,5 +30,14 @@ public abstract class MultiPlayerGameModeMixin {
         } else if (input == ContainerInput.PICKUP && slotId == AbstractContainerMenu.SLOT_CLICKED_OUTSIDE) {
             if (ProtectionConfig.isDropProtected(menu.getCarried())) ci.cancel();
         }
+    }
+
+    /**
+     * Kreativ-Inventar: Droppen läuft dort nicht über handleContainerInput, sondern über ein eigenes Paket.
+     * require = 0: Falls der Methodenname in dieser Version abweicht, startet das Spiel trotzdem.
+     */
+    @Inject(method = "handleCreativeModeItemDrop", at = @At("HEAD"), cancellable = true, require = 0)
+    private void vds$blockCreativeDrop(ItemStack stack, CallbackInfo ci) {
+        if (ProtectionConfig.isDropProtected(stack)) ci.cancel();
     }
 }

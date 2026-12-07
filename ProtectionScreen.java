@@ -173,11 +173,11 @@ public class ProtectionScreen extends Screen {
                 if (idx >= view.size()) break outer;
                 Entry e = view.get(idx);
                 int x = gx + col * 22, y = gy + r * 22;
-                boolean d = ProtectionConfig.isDrop(e.item), in = ProtectionConfig.isInteract(e.item);
+                boolean d = ProtectionConfig.isDrop(e.item);
                 boolean hov = !dialog && inside(mx, my, x, y, 20, 20);
-                g.fill(x, y, x + 20, y + 20, hov ? 0xFF404A5C : (d || in) ? 0xFF2B3D2E : 0xFF232830);
+                g.fill(x, y, x + 20, y + 20, hov ? 0xFF404A5C : d ? 0xFF2B3D2E : 0xFF232830);
                 g.item(e.stack, x + 2, y + 2);
-                LockRenderer.draw(g, x + 2, y + 2, d, in);
+                if (d) LockRenderer.draw(g, x + 2, y + 2);
                 if (hov) hover = e;
             }
         }
@@ -190,14 +190,13 @@ public class ProtectionScreen extends Screen {
 
         // Item-Fenster
         if (dialog) {
-            int w = 210, h = 100, dx = (width - w) / 2, dy = (height - h) / 2;
+            int w = 210, h = 76, dx = (width - w) / 2, dy = (height - h) / 2;
             g.fill(dx - 1, dy - 1, dx + w + 1, dy + h + 1, 0xFFFFD25A);
             g.fill(dx, dy, dx + w, dy + h, 0xFF1A1E26);
             g.item(selected.stack, dx + 12, dy + 12);
             g.text(font, selected.name, dx + 34, dy + 10, 0xFFFFFFFF, true);
             g.text(font, selected.id, dx + 34, dy + 22, 0xFF8890A0, false);
             toggle(g, mx, my, dx + 12, dy + 50, w - 24, "Drop-Schutz", ProtectionConfig.isDrop(selected.item));
-            toggle(g, mx, my, dx + 12, dy + 72, w - 24, "Interaktionsschutz", ProtectionConfig.isInteract(selected.item));
         } else if (hover != null) {
             drawTip(g, mx, my, hover);
         }
@@ -233,13 +232,11 @@ public class ProtectionScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
         double mx = event.x(), my = event.y();
         if (selected != null) {
-            int w = 210, h = 100, dx = (width - w) / 2, dy = (height - h) / 2;
+            int w = 210, h = 76, dx = (width - w) / 2, dy = (height - h) / 2;
             if (!inside(mx, my, dx, dy, w, h)) selected = null;
             else if (event.button() == 0) {
                 if (inside(mx, my, dx + 12, dy + 50, w - 24, 18))
                     ProtectionConfig.setDrop(selected.id, !ProtectionConfig.isDrop(selected.item));
-                else if (inside(mx, my, dx + 12, dy + 72, w - 24, 18))
-                    ProtectionConfig.setInteract(selected.id, !ProtectionConfig.isInteract(selected.item));
             }
             return true;
         }

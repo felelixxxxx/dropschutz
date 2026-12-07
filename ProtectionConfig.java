@@ -22,7 +22,6 @@ import java.util.TreeMap;
 public final class ProtectionConfig {
     public static class Entry {
         public boolean drop;
-        public boolean interact;
     }
 
     private static class Data {
@@ -65,7 +64,7 @@ public final class ProtectionConfig {
             for (Map.Entry<String, Entry> e : data.items.entrySet()) {
                 Identifier id = Identifier.tryParse(e.getKey());
                 // Nicht (mehr) vorhandene IDs bleiben in der Datei, schützen aber keine anderen Items.
-                if (id != null && BuiltInRegistries.ITEM.containsKey(id)) {
+                if (id != null && e.getValue().drop && BuiltInRegistries.ITEM.containsKey(id)) {
                     cache.put(BuiltInRegistries.ITEM.getValue(id), e.getValue());
                 }
             }
@@ -79,28 +78,16 @@ public final class ProtectionConfig {
         return e != null && e.drop;
     }
 
-    public static boolean isInteractProtected(ItemStack s) {
-        if (s.isEmpty()) return false;
-        Entry e = cache().get(s.getItem());
-        return e != null && e.interact;
-    }
-
     public static boolean isDrop(Item i) { Entry e = cache().get(i); return e != null && e.drop; }
-    public static boolean isInteract(Item i) { Entry e = cache().get(i); return e != null && e.interact; }
 
     public static void setDrop(String id, boolean on) {
         data.items.computeIfAbsent(id, k -> new Entry()).drop = on;
         changed(id);
     }
 
-    public static void setInteract(String id, boolean on) {
-        data.items.computeIfAbsent(id, k -> new Entry()).interact = on;
-        changed(id);
-    }
-
     private static void changed(String id) {
         Entry e = data.items.get(id);
-        if (e != null && !e.drop && !e.interact) data.items.remove(id);
+        if (e != null && !e.drop) data.items.remove(id);
         cache = null;
         save();
     }
@@ -109,7 +96,6 @@ public final class ProtectionConfig {
         for (String id : ids) {
             Entry e = data.items.computeIfAbsent(id, k -> new Entry());
             e.drop = on;
-            e.interact = on;
             if (!on) data.items.remove(id);
         }
         cache = null;
