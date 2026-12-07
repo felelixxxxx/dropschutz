@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "vivis_dropschutz",
+  "version": "${version}",
+  "name": "Vivis Drop Schutz",
+  "description": "Schützt einzelne Item-Typen vor versehentlichem Droppen und vor Armor-Stand-Interaktionen.",
+  "authors": ["Vivi"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.vivi.dropschutz.VivisDropSchutzClient"]
+  },
+  "mixins": ["vivis_dropschutz.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
