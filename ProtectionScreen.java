@@ -138,8 +138,9 @@ public class ProtectionScreen extends Screen {
 
     // ---------- Rendering ----------
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        super.extractRenderState(g, mx, my, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        int mx = g.mouseX(), my = g.mouseY();
         boolean dialog = selected != null;
 
         boolean pend = pendingAction >= 0 && System.currentTimeMillis() - pendingTime < 3000;
