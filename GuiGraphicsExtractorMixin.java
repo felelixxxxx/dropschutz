@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GuiGraphicsExtractorMixin {
     /** Wird für Hotbar, Inventar, Truhen und andere Container verwendet. */
     @Inject(method = "itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V",
-            at = @At("TAIL"))
+            at = @At("TAIL"), require = 0)
     private void vds$drawLock(Font font, ItemStack stack, int x, int y, String countOverride, CallbackInfo ci) {
         if (stack.isEmpty()) return;
         if (ProtectionConfig.isDropProtected(stack)) LockRenderer.draw((GuiGraphicsExtractor) (Object) this, x, y);

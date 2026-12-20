@@ -3,6 +3,7 @@ package de.vivi.dropschutz.mixin;
 import de.vivi.dropschutz.VivisDropSchutzClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -26,6 +27,15 @@ public abstract class MultiPlayerGameModeMixin {
         if (input == ContainerInput.THROW && slotId >= 0 && slotId < menu.slots.size()) {
             if (VivisDropSchutzClient.dropBlocked(menu.getSlot(slotId).getItem())) ci.cancel();
         }
+    }
+
+    /**
+     * Drop-Taste im Spiel (Q / Strg+Q, auch gehalten). Seit 26.3 läuft das über MultiPlayerGameMode.dropItem
+     * (früher LocalPlayer.drop). Abbruch am Anfang verhindert auch das Schwingen des Arms.
+     */
+    @Inject(method = "dropItem", at = @At("HEAD"), cancellable = true)
+    private void vds$blockDropKeyInGame(LocalPlayer player, boolean all, CallbackInfo ci) {
+        if (VivisDropSchutzClient.dropBlocked(player.getInventory().getSelectedItem())) ci.cancel();
     }
 
     /**
